@@ -1,6 +1,6 @@
-# Frame
+# Insta Clone
 
-Frame is a compact, full-stack photo-sharing app built with Flask, SQLite, and
+Insta Clone is a compact, full-stack photo-sharing app built with Flask, SQLite, and
 React.  It includes account management, profile pages, following, image uploads,
 likes, comments, an infinite-scroll feed, and a JSON API.
 

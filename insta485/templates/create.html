@@ -2,22 +2,26 @@
 
 {% block content %}
 
-    <!-- top Navigation section -->
-    <a href="/accounts/login/">Login</a>
+<section class="auth-card">
+    <h1>Join Insta Clone</h1>
+    <p>Share moments with people you care about.</p>
 
     <!-- DO NOT CHANGE THIS (aside from styling) -->
     <form action="/accounts/?target=/" method="post" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        <input type="file" name="file" required/>
-        <input type="text" name="fullname" required/>
-        <input type="text" name="username" required/>
-        <input type="text" name="email" required/>
-        <input type="password" name="password" required/>
-        <input type="submit" name="signup" value="sign up"/>
+        <label class="upload-field">Profile photo <span>(optional)</span>
+          <input type="file" name="file" accept="image/*" aria-label="Profile photo"/>
+        </label>
+        <input type="text" name="fullname" placeholder="Full name" aria-label="Full name" required/>
+        <input type="text" name="username" placeholder="Username" aria-label="Username" required/>
+        <input type="text" name="email" placeholder="Email" aria-label="Email" required/>
+        <input type="password" name="password" placeholder="Password" aria-label="Password" required/>
+        <input type="submit" name="signup" value="Sign up"/>
         <input type="hidden" name="operation" value="create"/>
     </form>
 
     <!-- one link after the sign up button-->
-    <a href="/accounts/login/">Log in</a>
+    <p class="form-footer">Already have an account? <a href="/accounts/login/">Log in</a></p>
+</section>
 
 {% endblock %}

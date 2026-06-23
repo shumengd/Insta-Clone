@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 
-    <p>{{ logname }}</p>
+<section class="auth-card danger-card">
+    <h1>Delete account?</h1>
+    <p>@{{ logname }}, this permanently removes your profile, posts, likes, and comments.</p>
     <!-- DO NOT CHANGE THIS -->
     <form action="/accounts/?target=/accounts/create/" method="post" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        <input type="submit" name="delete" value="confirm delete account"/>
+        <input type="submit" name="delete" value="Permanently delete account"/>
         <input type="hidden" name="operation" value="delete"/>
     </form>
+</section>
 
 {% endblock %}

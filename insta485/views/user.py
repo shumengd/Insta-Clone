@@ -1,5 +1,6 @@
 """Views for user in Insta485."""
 import os
+import pathlib
 import flask
 import arrow
 import insta485
@@ -8,16 +9,19 @@ import insta485
 @insta485.app.route('/uploads/<filename>', methods=["GET"])
 def show_uploaded_file(filename):
     """Show an uploaded file to the logged-in user."""
+    if 'logname' not in flask.session:
+        flask.abort(403)
+
     # check whether file exits or not
     upload_dir = insta485.app.config['UPLOAD_FOLDER']
+    if filename == insta485.app.config["DEFAULT_AVATAR_FILENAME"]:
+        static_dir = pathlib.Path(insta485.app.static_folder) / "assets"
+        return flask.send_from_directory(static_dir, filename)
+
     filepath = os.path.join(upload_dir, filename)
 
     if not os.path.exists(filepath):
         flask.abort(404)
-
-    # if exits, check whether be able to access
-    if 'logname' not in flask.session:
-        flask.abort(403)
 
     return flask.send_from_directory(upload_dir, filename)
 

@@ -16,6 +16,7 @@ PROJECT_ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPLOAD_FOLDER = PROJECT_ROOT / "var" / "uploads"
 ALLOWED_EXTENSIONS = set(['png', 'jpg', 'jpeg', 'gif'])
 MAX_CONTENT_LENGTH = 16 * 1024 * 1024
+DEFAULT_AVATAR_FILENAME = "default-avatar.svg"
 
 # Database file is var/insta485.sqlite3
 DATABASE_FILENAME = PROJECT_ROOT / 'var' / 'insta485.sqlite3'

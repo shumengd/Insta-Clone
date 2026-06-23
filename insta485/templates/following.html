@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1>Following</h1>
+<section class="section-card people-list">
+<div class="section-heading"><div><h1>Following</h1><p>People @{{ username }} follows.</p></div></div>
 
 {% for item in following %}
-<div>
+<div class="person-row">
   <a href="/users/{{ item.username }}/">
-    <img src="/uploads/{{ item.filename }}" alt="{{ item.username }} icon" width="100">
+    <img src="/uploads/{{ item.filename }}" alt="{{ item.username }} profile photo">
   </a>
 
-  <a href="/users/{{ item.username }}/">
+  <a class="person-name" href="/users/{{ item.username }}/">
     {{ item.username }}
   </a>
 
@@ -34,6 +35,6 @@
   {% endif %}
 </div>
 {% endfor %}
+</section>
 
 {% endblock %}
-

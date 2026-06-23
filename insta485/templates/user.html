@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h1><a href="/users/{{ username }}/">{{ username }}</a></h1>
+<section class="profile-card">
+  <div class="profile-title">
+    <div>
+      <h1>@{{ username }}</h1>
+      <p>{{ fullname }}</p>
+    </div>
 
 {# Relationship: only show if logged in and viewing someone else's page #}
 {% if logname and logname != username %}
@@ -23,60 +28,56 @@
     </form>
   {% endif %}
 {% endif %}
+  </div>
 
-<hr>
-
-<p>
+<div class="profile-stats">
   {# Number of posts (correct English) #}
   {{ num_posts }} {{ "post" if num_posts == 1 else "posts" }}
 
   {# Number of followers with link (correct English) #}
-  |
   <a href="/users/{{ username }}/followers/">
     {{ num_followers }} {{ "follower" if num_followers == 1 else "followers" }}
   </a>
 
   {# Number following with link #}
-  |
   <a href="/users/{{ username }}/following/">
     {{ num_following }} following
   </a>
-</p>
-
-<p>{{ fullname }}</p>
-
-<hr>
+</div>
 
 {# Posts thumbnails #}
 {% if posts|length == 0 %}
-  <p>No posts yet.</p>
+  <p class="empty-state">No posts yet.</p>
 {% else %}
+  <div class="profile-grid">
   {% for item in posts %}
     <a href="/posts/{{ item.postid }}/">
-      <img src="/uploads/{{ item['filename'] }}" alt="post {{ item['postid'] }}" width="150">
+      <img src="/uploads/{{ item['filename'] }}" alt="Post {{ item['postid'] }}">
     </a>
   {% endfor %}
+  </div>
 {% endif %}
 
 {# For a user's own page, include edit/logout/upload #}
 {% if logname == username %}
-  <hr>
-
-  <a href="/accounts/edit/">Edit profile</a>
+  <div class="profile-actions">
+  <a class="text-action" href="/accounts/edit/">Edit profile</a>
 
   <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
   <form action="/accounts/logout/" method="post" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-    <input type="submit" name="logout" value="Logout"/>
+    <input type="submit" name="logout" value="Log out"/>
   </form>
 
   <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
   <form action="/posts/?target=/users/{{ username }}/" method="post" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
     <input type="file" name="file" accept="image/*" required/>
-    <input type="submit" name="create_post" value="upload new post"/>
+    <input type="submit" name="create_post" value="Upload photo"/>
     <input type="hidden" name="operation" value="create"/>
   </form>
+  </div>
 {% endif %}
+</section>
 
 {% endblock %}

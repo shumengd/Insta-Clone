@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Explore</h1>
+<section class="section-card people-list">
+<div class="section-heading"><div><h1>Explore</h1><p>Discover people you may know.</p></div></div>
 
 {% for user in not_following %}
-  <div>
+  <div class="person-row">
     <a href="/users/{{ user.username }}/">
-      <img src="/uploads/{{ user.filename }}" alt="{{ user.username }}" width="100">
+      <img src="/uploads/{{ user.filename }}" alt="{{ user.username }} profile photo">
     </a>
     
-    <a href="/users/{{ user.username }}/">{{ user.username }}</a>
+    <a class="person-name" href="/users/{{ user.username }}/">{{ user.username }}</a>
     
     <!-- follow button -->
     <form action="/following/?target=/explore/" method="post" enctype="multipart/form-data">
@@ -20,5 +21,6 @@
     </form>
   </div>
 {% endfor %}
+</section>
 
 {% endblock %}

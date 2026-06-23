@@ -8,6 +8,7 @@ from flask import abort, redirect
 import insta485
 
 LOGGER = flask.logging.create_logger(insta485.app)
+DEFAULT_AVATAR_FILENAME = insta485.app.config["DEFAULT_AVATAR_FILENAME"]
 
 
 @insta485.app.route("/likes/", methods=["POST"])
@@ -379,9 +380,6 @@ def accounts_create(connection):
 
     if "" in (username, password, fullname, email):
         abort(400)
-    if fileobj is None or fileobj.filename == "":
-        abort(400)
-
     exists = connection.execute(
         "SELECT 1 FROM users WHERE username = ?",
         (username,),
@@ -389,7 +387,7 @@ def accounts_create(connection):
     if exists is not None:
         abort(409)
 
-    icon_filename = save_upload_file(fileobj)
+    icon_filename = save_upload_file(fileobj) or DEFAULT_AVATAR_FILENAME
     pwd_db = password_db_string(password)
 
     connection.execute(
@@ -426,7 +424,7 @@ def accounts_delete(connection):
         "SELECT filename FROM users WHERE username = ?",
         (logname,),
     ).fetchone()
-    if user is not None:
+    if user is not None and user["filename"] != DEFAULT_AVATAR_FILENAME:
         path = insta485.app.config["UPLOAD_FOLDER"] / user["filename"]
         try:
             path.unlink()
@@ -480,7 +478,7 @@ def accounts_edit(connection):
         )
 
         # delete old profile img
-        if old is not None:
+        if old is not None and old["filename"] != DEFAULT_AVATAR_FILENAME:
             oldpath = insta485.app.config["UPLOAD_FOLDER"] / \
                 old["filename"]
             try:

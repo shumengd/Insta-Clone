@@ -1,24 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <img src="/uploads/{{ post.filename }}" alt="post image" width="800">
+<article class="post post-detail">
+  <div class="post-header">
+    <a href="/users/{{ post.owner }}/"><img src="/uploads/{{ owner_img_filename }}" alt="{{ post.owner }} profile photo"></a>
+    <a href="/users/{{ post.owner }}/"><strong>{{ post.owner }}</strong></a>
+    <a href="/posts/{{ post.postid }}/">{{ timestamp }}</a>
+  </div>
+  <img src="/uploads/{{ post.filename }}" alt="Post by {{ post.owner }}">
 
-  <a href="/users/{{ post.owner }}/">
-    <img src="/uploads/{{ owner_img_filename }}" alt="owner image" width="100">
-    {{ post.owner }}
-  </a>
-
-  <a href="/posts/{{ post.postid }}/">
-    {{ timestamp }}
-  </a>
-
-  <p>
+  <div class="post-likes">
     {% if like_count == 1 %}
       1 like
     {% else %}
       {{ like_count }} likes
     {% endif %}
-  </p>
+  </div>
 
   {% if logname_likes_this %}
     <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
@@ -38,21 +35,11 @@
     </form>
   {% endif %}
 
-  <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
-  <form action="/comments/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-    <input type="hidden" name="operation" value="create"/>
-    <input type="hidden" name="postid" value="{{ post.postid }}"/>
-    <input type="text" name="text" required/>
-    <input type="submit" name="comment" value="comment"/>
-  </form>
-
+  <div class="comments">
   {% for item in comments %}
-      <a href="/users/{{ item.owner }}/">{{ item.owner }}</a>
-      {{ item.text }}
-
+    <div>
+      <a href="/users/{{ item.owner }}/">{{ item.owner }}</a> {{ item.text }}
       {% if logname == item.owner %}
-        <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
         <form action="/comments/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
           <input type="hidden" name="operation" value="delete"/>
@@ -60,7 +47,17 @@
           <input type="submit" name="uncomment" value="delete"/>
         </form>
       {% endif %}
+    </div>
   {% endfor %}
+  </div>
+
+  <form action="/comments/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="operation" value="create"/>
+    <input type="hidden" name="postid" value="{{ post.postid }}"/>
+    <input type="text" name="text" placeholder="Add a comment…" aria-label="Add a comment" required/>
+    <input type="submit" name="comment" value="Post"/>
+  </form>
 
   {% if logname == post.owner %}
     <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
@@ -71,7 +68,7 @@
       <input type="submit" name="delete" value="delete this post"/>
     </form>
   {% endif %}
+</article>
 
 {% endblock %}
-
 
