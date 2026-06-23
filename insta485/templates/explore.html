@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Explore</h1>
+
+{% for user in not_following %}
+  <div>
+    <a href="/users/{{ user.username }}/">
+      <img src="/uploads/{{ user.filename }}" alt="{{ user.username }}" width="100">
+    </a>
+    
+    <a href="/users/{{ user.username }}/">{{ user.username }}</a>
+    
+    <!-- follow button -->
+    <form action="/following/?target=/explore/" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+      <input type="hidden" name="operation" value="follow"/>
+      <input type="hidden" name="username" value="{{ user.username }}"/>
+      <input type="submit" name="follow" value="follow"/>
+    </form>
+  </div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <p>{{ logname }}</p>
+    <!-- DO NOT CHANGE THIS -->
+    <form action="/accounts/?target=/accounts/create/" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <input type="submit" name="delete" value="confirm delete account"/>
+        <input type="hidden" name="operation" value="delete"/>
+    </form>
+
+{% endblock %}

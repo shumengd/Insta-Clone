@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <!-- top Navigation section -->
+    <a href="/accounts/login/">Login</a>
+
+    <!-- DO NOT CHANGE THIS (aside from styling) -->
+    <form action="/accounts/?target=/" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <input type="file" name="file" required/>
+        <input type="text" name="fullname" required/>
+        <input type="text" name="username" required/>
+        <input type="text" name="email" required/>
+        <input type="password" name="password" required/>
+        <input type="submit" name="signup" value="sign up"/>
+        <input type="hidden" name="operation" value="create"/>
+    </form>
+
+    <!-- one link after the sign up button-->
+    <a href="/accounts/login/">Log in</a>
+
+{% endblock %}

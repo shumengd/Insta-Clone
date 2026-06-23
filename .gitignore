@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtualenv
+.venv/
+env/
+
+# Node
+node_modules/
+
+# Build output
+insta485/static/js/bundle.js*
+
+# SQLite db
+var/*.sqlite3
+*.sqlite3
+*.egg-info/
+
+# Local configuration and operating-system files
+.env
+.DS_Store

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <img src="/uploads/{{ post.filename }}" alt="post image" width="800">
+
+  <a href="/users/{{ post.owner }}/">
+    <img src="/uploads/{{ owner_img_filename }}" alt="owner image" width="100">
+    {{ post.owner }}
+  </a>
+
+  <a href="/posts/{{ post.postid }}/">
+    {{ timestamp }}
+  </a>
+
+  <p>
+    {% if like_count == 1 %}
+      1 like
+    {% else %}
+      {{ like_count }} likes
+    {% endif %}
+  </p>
+
+  {% if logname_likes_this %}
+    <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
+    <form action="/likes/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+      <input type="hidden" name="operation" value="unlike"/>
+      <input type="hidden" name="postid" value="{{ post.postid }}"/>
+      <input type="submit" name="unlike" value="unlike"/>
+    </form>
+  {% else %}
+    <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
+    <form action="/likes/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+      <input type="hidden" name="operation" value="like"/>
+      <input type="hidden" name="postid" value="{{ post.postid }}"/>
+      <input type="submit" name="like" value="like"/>
+    </form>
+  {% endif %}
+
+  <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
+  <form action="/comments/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="operation" value="create"/>
+    <input type="hidden" name="postid" value="{{ post.postid }}"/>
+    <input type="text" name="text" required/>
+    <input type="submit" name="comment" value="comment"/>
+  </form>
+
+  {% for item in comments %}
+      <a href="/users/{{ item.owner }}/">{{ item.owner }}</a>
+      {{ item.text }}
+
+      {% if logname == item.owner %}
+        <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
+        <form action="/comments/?target=/posts/{{ post.postid }}/" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <input type="hidden" name="operation" value="delete"/>
+          <input type="hidden" name="commentid" value="{{ item.commentid }}"/>
+          <input type="submit" name="uncomment" value="delete"/>
+        </form>
+      {% endif %}
+  {% endfor %}
+
+  {% if logname == post.owner %}
+    <!-- DO NOT CHANGE THIS (aside from where we say 'FIXME') -->
+    <form action="/posts/?target=/users/{{ logname }}/" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+      <input type="hidden" name="operation" value="delete"/>
+      <input type="hidden" name="postid" value="{{ post.postid }}"/>
+      <input type="submit" name="delete" value="delete this post"/>
+    </form>
+  {% endif %}
+
+{% endblock %}
+
+

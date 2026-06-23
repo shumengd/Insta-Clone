@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frame — share the everyday</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="brand" href="{{ url_for('show_index') }}">frame<span>·</span></a>
+        <div class="nav-links">
+          <a href="/explore/">Discover</a>
+          {% if logname %}
+            <a href="/users/{{ logname }}/">@{{ logname }}</a>
+          {% elif username %}
+            <a href="/users/{{ username }}/">@{{ username }}</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+    <main class="page-shell">{% block content %}{% endblock %}</main>
+  </body>
+</html>

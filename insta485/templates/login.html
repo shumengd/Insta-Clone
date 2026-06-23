@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Login</h1>
+
+<!-- DO NOT CHANGE THIS (aside from styling) -->
+<form action="/accounts/?target=/" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <input type="text" name="username" placeholder="Username" required/>
+  <input type="password" name="password" placeholder="Password" required/>
+  <input type="submit" value="login"/>
+  <input type="hidden" name="operation" value="login"/>
+</form>
+
+<p>Do not have an account? <a href="/accounts/create/">Sign up</a></p>
+
+{% endblock %}

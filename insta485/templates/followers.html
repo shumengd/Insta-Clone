@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Followers</h1>
+
+
+{% for item in followers %}
+<div>
+    <img src="/uploads/{{ item.filename }}" alt="{{ item.username }} icon" width="100">
+    <a href="/users/{{item.username}}/">
+        {{item.username}}
+    </a>
+
+    {% if logname != item.username %}
+        {% if item.relationship == "following" %}
+            following
+            <form action="/following/?target=/users/{{ username }}/followers/" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <input type="submit" name="unfollow" value="unfollow"/>
+                <input type="hidden" name="username" value="{{ item.username }}"/>
+                <input type="hidden" name="operation" value="unfollow"/>
+            </form>
+
+        {% elif item.relationship == "not following" %}
+            not following
+            <form action="/following/?target=/users/{{ username }}/followers/" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <input type="submit" name="follow" value="follow"/>
+                <input type="hidden" name="username" value="{{ item.username }}"/>
+                <input type="hidden" name="operation" value="follow"/>
+            </form>
+        {% endif %}
+    {% endif %}
+
+
+</div>
+{% endfor %}
+
+{% endblock %}
